@@ -1,0 +1,252 @@
+.investment-portfolio-container {
+  background: var(--bg-secondary);
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+[data-theme='dark'] .investment-portfolio-container {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.investment-portfolio-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(102, 126, 234, 0.4) 0%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.investment-portfolio-container:hover {
+  box-shadow: 0 8px 24px rgba(102, 126, 234, 0.15);
+  border-color: rgba(102, 126, 234, 0.2);
+}
+
+.investment-portfolio-container:hover::before {
+  opacity: 1;
+}
+
+.portfolio-header {
+  margin-bottom: 2rem;
+}
+
+.portfolio-title {
+  margin: 0 0 1.5rem 0;
+  color: var(--text-primary);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.portfolio-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.summary-item {
+  background: var(--bg-primary);
+  padding: 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.summary-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.1);
+  border-color: rgba(102, 126, 234, 0.3);
+}
+
+.summary-label {
+  display: block;
+  color: var(--text-tertiary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.summary-value {
+  display: block;
+  color: var(--text-primary);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.summary-value.positive {
+  color: #10b981;
+}
+
+.summary-value.negative {
+  color: #ef4444;
+}
+
+.investment-table {
+  overflow-x: auto;
+}
+
+.table-header {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr 1.5fr;
+  gap: 1rem;
+  padding: 1rem;
+  background: var(--bg-primary);
+  border-radius: 8px 8px 0 0;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  border: 1px solid var(--border-color);
+  border-bottom: none;
+}
+
+.table-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr 1.5fr;
+  gap: 1rem;
+  padding: 1rem;
+  border-bottom: 1px solid var(--border-color);
+  align-items: center;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.table-row:hover {
+  background: var(--bg-primary);
+  transform: translateX(2px);
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.1);
+}
+
+.table-row:last-child {
+  border-bottom: none;
+  border-radius: 0 0 8px 8px;
+}
+
+.col-symbol {
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.symbol-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.symbol-code {
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.symbol-name {
+  font-size: 0.85rem;
+  color: #9ca3af;
+}
+
+.col-shares,
+.col-price,
+.col-value {
+  color: #1f2937;
+  font-weight: 500;
+}
+
+.col-change {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+
+.col-change.positive {
+  color: #10b981;
+}
+
+.col-change.negative {
+  color: #ef4444;
+}
+
+.change-text {
+  font-size: 0.95rem;
+}
+
+@media (max-width: 1024px) {
+  .portfolio-container {
+    padding: 1.5rem;
+  }
+
+  .table-header,
+  .table-row {
+    grid-template-columns: 1.5fr 1fr 1fr 1.5fr;
+  }
+
+  .col-change {
+    grid-column: span 1;
+  }
+
+  .portfolio-item {
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .portfolio-container {
+    padding: 1.25rem;
+  }
+
+  .table-header,
+  .table-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  .symbol-info {
+    grid-column: span 2;
+  }
+
+  .col-price,
+  .col-value {
+    grid-column: auto;
+  }
+
+  .col-change {
+    grid-column: span 2;
+  }
+
+  .portfolio-item {
+    padding: 0.75rem;
+  }
+}
+
+/* Responsive Design - Small Mobile (≤480px) */
+@media (max-width: 480px) {
+  .portfolio-container {
+    padding: 1rem;
+  }
+
+  .table-header,
+  .table-row {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .symbol-info {
+    grid-column: span 1;
+  }
+
+  .col-price,
+  .col-value,
+  .col-change {
+    grid-column: auto;
+  }
+
+  .portfolio-item {
+    padding: 0.5rem;
+    font-size: 0.85rem;
+  }
+}

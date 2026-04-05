@@ -1,0 +1,161 @@
+import type { Account, Transaction, Investment, ChartDataPoint, CategoryBreakdown } from '../types';
+
+export const mockAccounts: Account[] = [
+  {
+    id: '1',
+    name: 'Checking Account',
+    type: 'checking',
+    balance: 12450.50,
+    currency: 'USD',
+  },
+  {
+    id: '2',
+    name: 'Savings Account',
+    type: 'savings',
+    balance: 45200.00,
+    currency: 'USD',
+  },
+  {
+    id: '3',
+    name: 'Investment Account',
+    type: 'investment',
+    balance: 78500.75,
+    currency: 'USD',
+  },
+];
+
+export const mockTransactions: Transaction[] = [
+  {
+    id: '1',
+    date: new Date('2026-04-02'),
+    description: 'Salary Deposit',
+    amount: 5000,
+    type: 'income',
+    category: 'Salary',
+    account: '1',
+  },
+  {
+    id: '2',
+    date: new Date('2026-04-01'),
+    description: 'Grocery Shopping',
+    amount: 125.50,
+    type: 'expense',
+    category: 'Food & Dining',
+    account: '1',
+  },
+  {
+    id: '3',
+    date: new Date('2026-03-31'),
+    description: 'Electric Bill',
+    amount: 89.99,
+    type: 'expense',
+    category: 'Utilities',
+    account: '1',
+  },
+  {
+    id: '4',
+    date: new Date('2026-03-30'),
+    description: 'Gas Station',
+    amount: 45.00,
+    type: 'expense',
+    category: 'Transportation',
+    account: '1',
+  },
+  {
+    id: '5',
+    date: new Date('2026-03-29'),
+    description: 'Netflix Subscription',
+    amount: 15.99,
+    type: 'expense',
+    category: 'Entertainment',
+    account: '1',
+  },
+  {
+    id: '6',
+    date: new Date('2026-03-28'),
+    description: 'Restaurant',
+    amount: 62.50,
+    type: 'expense',
+    category: 'Food & Dining',
+    account: '1',
+  },
+  {
+    id: '7',
+    date: new Date('2026-03-27'),
+    description: 'Freelance Project',
+    amount: 1500,
+    type: 'income',
+    category: 'Other Income',
+    account: '1',
+  },
+  {
+    id: '8',
+    date: new Date('2026-03-26'),
+    description: 'Gym Membership',
+    amount: 50.00,
+    type: 'expense',
+    category: 'Health & Fitness',
+    account: '1',
+  },
+];
+
+export const mockInvestments: Investment[] = [
+  {
+    id: '1',
+    symbol: 'AAPL',
+    name: 'Apple Inc.',
+    shares: 25,
+    purchasePrice: 145.30,
+    currentPrice: 178.50,
+    change: 33.20,
+    changePercent: 22.84,
+  },
+  {
+    id: '2',
+    symbol: 'MSFT',
+    name: 'Microsoft Corporation',
+    shares: 15,
+    purchasePrice: 310.50,
+    currentPrice: 425.30,
+    change: 114.80,
+    changePercent: 36.98,
+  },
+  {
+    id: '3',
+    symbol: 'GOOGL',
+    name: 'Alphabet Inc.',
+    shares: 10,
+    purchasePrice: 2800.00,
+    currentPrice: 2950.75,
+    change: 150.75,
+    changePercent: 5.38,
+  },
+  {
+    id: '4',
+    symbol: 'AMZN',
+    name: 'Amazon.com Inc.',
+    shares: 8,
+    purchasePrice: 3200.00,
+    currentPrice: 3050.50,
+    change: -149.50,
+    changePercent: -4.67,
+  },
+];
+
+export const mockChartData: ChartDataPoint[] = [
+  { month: 'Jan', income: 5000, expenses: 2100, savings: 2900 },
+  { month: 'Feb', income: 5200, expenses: 2400, savings: 2800 },
+  { month: 'Mar', income: 5100, expenses: 2200, savings: 2900 },
+  { month: 'Apr', income: 5500, expenses: 2600, savings: 2900 },
+  { month: 'May', income: 6000, expenses: 2800, savings: 3200 },
+  { month: 'Jun', income: 5800, expenses: 2500, savings: 3300 },
+];
+
+export const mockExpenseCategories: CategoryBreakdown[] = [
+  { category: 'Food & Dining', amount: 450, percentage: 35 },
+  { category: 'Transportation', amount: 250, percentage: 19 },
+  { category: 'Utilities', amount: 200, percentage: 15 },
+  { category: 'Entertainment', amount: 150, percentage: 12 },
+  { category: 'Health & Fitness', amount: 150, percentage: 12 },
+  { category: 'Other', amount: 50, percentage: 7 },
+];

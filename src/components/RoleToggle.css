@@ -1,0 +1,68 @@
+.role-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--bg-secondary);
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+[data-theme='dark'] .role-toggle {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.role-label {
+  color: var(--text-primary);
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.role-select {
+  background: var(--bg-primary);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  color: var(--text-primary);
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+[data-theme='dark'] .role-select {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.role-select:hover {
+  background: var(--bg-secondary);
+}
+
+.role-select option {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+[data-theme='dark'] .role-select option {
+  background: #2d2d2d;
+  color: #f3f4f6;
+}
+
+.role-badge {
+  padding: 0.3rem 0.6rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.role-badge.viewer {
+  background: #dbeafe;
+  color: #0c4a6e;
+}
+
+.role-badge.admin {
+  background: #fecaca;
+  color: #7f1d1d;
+}
